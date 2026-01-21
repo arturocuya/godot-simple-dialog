@@ -11,13 +11,16 @@ text_to_render = "I met a traveller from an antique land Who said: Two vast and 
 speed = 15.0
 
 [node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 336.0
-offset_bottom = 103.0
+offset_right = 337.0
+offset_bottom = 146.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="."]
+clip_contents = true
 offset_right = 336.0
 offset_bottom = 231.0
 text = "I met a traveller from an antique land Who said: Two vast and trunkless legs of stone Stand in the desert. Near them, on the sand, Half sunk, a shattered visage lies, whose frown,And wrinkled lip, and sneer of cold command, Tell that its sculptor well those passions read Which yet survive, stamped on these lifeless things, The hand that mocked them and the heart that fed.And on the pedestal these words appear: \"My name is Ozymandias, king of kings: Look on my works, ye Mighty, and despair!\"Nothing beside remains. Round the decay Of that colossal wreck, boundless and bare The lone and level sands stretch far away "
 label_settings = SubResource("LabelSettings_hwgul")
 autowrap_mode = 3
+text_overrun_behavior = 2
+max_lines_visible = 3

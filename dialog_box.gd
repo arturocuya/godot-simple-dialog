@@ -1,6 +1,9 @@
 @tool
 extends Node2D
 
+# abandoing this since it's too complicated and won't be core for my game
+# will use https://github.com/nathanhoad/godot_dialogue_manager
+
 @export var text_to_render: String:
 	set(value):
 		text_to_render = value
@@ -13,7 +16,15 @@ extends Node2D
 @export var speed: float
 
 var started: bool
+
+# will increase this float each frame using delta, then assign
+# the rounded value to $Label.visible_characters. this will result
+# in a constant speed. assigning directly to $Label.visible_characters
+# does not work because it floors the assigned value, so i can't add to it
+# slowly
 var visible_characters: float
+
+var character_pivot
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -44,6 +55,7 @@ func _process(delta: float) -> void:
 		
 	if started:
 		visible_characters += speed * delta
-		prints("increasing to", visible_characters)
 		$Label.visible_characters = visible_characters
+		
+	prints("skipped lines", $Label.lines_skipped)
 		
